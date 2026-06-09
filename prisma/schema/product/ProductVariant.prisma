@@ -1,0 +1,14 @@
+model ProductVariant {
+  id             String @id @default(uuid())
+  sku            String @unique
+  name           String
+  price          Float
+  compareAtPrice Float?
+  stock          Int
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

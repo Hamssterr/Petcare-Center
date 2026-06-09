@@ -1,0 +1,22 @@
+model User {
+  id         String  @id @default(uuid())
+  name       String?
+  email      String  @unique
+  password   String?
+  image      String?
+  provider   String  @default("credentials")
+  providerId String? @unique
+  role       Role    @default(USER)
+
+  refreshTokens RefreshToken[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+enum Role {
+  USER
+  ADMIN
+}

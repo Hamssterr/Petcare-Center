@@ -1,0 +1,8 @@
+datasource db {
+  provider = "postgresql"
+}
+
+// 2. Cấu hình trình tự động sinh code Prisma Client cho TypeScript
+generator client {
+  provider = "prisma-client-js"
+}

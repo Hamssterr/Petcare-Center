@@ -1,26 +1,174 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap");
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 @theme inline {
-  --color-background: var(--background);
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+
+  /* --- Thêm các biến bổ trợ cho thương hiệu PetCare --- */
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary-light: var(--secondary-light);
+  --color-secondary-dark: var(--secondary-dark);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Đăng ký bo góc thương hiệu 32px đặc trưng */
+  --radius-brand: var(--radius-brand);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* --- Brand Colors (PetCare / VitalPaw Palette) --- */
+  --primary: #2e8b57; /* Emerald Green (Màu chính) */
+  --primary-light: #3eb489; /* Mint Green */
+  --primary-dark: #1e5e3a; /* Deep Forest Green */
+  --primary-foreground: #ffffff;
+
+  --secondary: #ff7f50; /* Coral Orange (Màu nhấn) */
+  --secondary-light: #e9967a; /* Soft Terracotta */
+  --secondary-dark: #cd5c5c; /* Indian Red */
+  --secondary-foreground: #ffffff;
+
+  /* --- Surface & Backgrounds (Sáng) --- */
+  --background: #faf9f6; /* Warm Cream White */
+  --foreground: #1b1c18; /* Dark Charcoal Text */
+
+  --card: #ffffff;
+  --card-foreground: #1b1c18;
+
+  --popover: #ffffff;
+  --popover-foreground: #1b1c18;
+
+  --muted: #efebe6; /* Light Soft Gray */
+  --muted-foreground: #44483d;
+
+  --accent: #fdfbf7;
+  --accent-foreground: #2e8b57;
+
+  --destructive: #d32f2f;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #2e8b57;
+
+  --chart-1: #2e8b57;
+  --chart-2: #ff7f50;
+  --chart-3: #3eb489;
+  --chart-4: #cd5c5c;
+  --chart-5: #1e5e3a;
+
+  --radius: 0.625rem;
+  --radius-brand: 32px;
+
+  --sidebar: #faf9f6;
+  --sidebar-foreground: #1b1c18;
+  --sidebar-primary: #2e8b57;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #faf9f6;
+  --sidebar-accent-foreground: #2e8b57;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #2e8b57;
+}
+
+.dark {
+  /* --- Brand Colors (Tối ưu hóa độ tương phản cho chế độ tối) --- */
+  --primary: #3eb489; /* Sáng hơn một chút để dễ nhìn trên nền tối */
+  --primary-light: #50c878;
+  --primary-dark: #1e5e3a;
+  --primary-foreground: #0f172a;
+
+  --secondary: #ff7f50;
+  --secondary-light: #ffa07a;
+  --secondary-dark: #cd5c5c;
+  --secondary-foreground: #0f172a;
+
+  /* --- Surface & Backgrounds (Tối) --- */
+  --background: #0f172a; /* Deep Slate Blue */
+  --foreground: #f8fafc; /* Soft White Text */
+
+  --card: #1e293b; /* Slate Blue Card */
+  --card-foreground: #f8fafc;
+
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+
+  --muted: #334155;
+  --muted-foreground: #94a3b8;
+
+  --accent: #1e293b;
+  --accent-foreground: #3eb489;
+
+  --destructive: #ef4444;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #3eb489;
+
+  --sidebar: #0f172a; /* Changed from #1e293b to match --background */
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #3eb489;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #334155;
+  --sidebar-accent-foreground: #3eb489;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #3eb489;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
